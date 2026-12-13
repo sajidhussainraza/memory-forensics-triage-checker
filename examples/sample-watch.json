@@ -1,0 +1,31 @@
+{
+  "case_id": "CASE-SYN-002",
+  "host": "srv-app-03 (synthetic)",
+  "artifacts": {
+    "memory_image_acquired": "implemented",
+    "image_hash_recorded": "implemented",
+    "chain_of_custody": "implemented",
+    "process_list_reviewed": "implemented",
+    "injected_code_checked": "implemented",
+    "network_connections_reviewed": "implemented",
+    "dlls_and_handles_reviewed": "implemented",
+    "credential_access_checked": "partial",
+    "persistence_checked": "partial"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "unbacked_executable_memory",
+      "severity": "high",
+      "process": "app-server.exe",
+      "evidence_preserved": true
+    },
+    {
+      "id": "F2",
+      "type": "suspicious_dll",
+      "severity": "medium",
+      "process": "app-server.exe",
+      "evidence_preserved": false
+    }
+  ]
+}

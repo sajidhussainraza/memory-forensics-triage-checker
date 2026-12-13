@@ -1,0 +1,167 @@
+{
+  "case_id": "CASE-SYN-002",
+  "host": "srv-app-03 (synthetic)",
+  "triage_score": 74.0,
+  "grade": "C",
+  "verdict": "ADEQUATE",
+  "completeness_score": 79.0,
+  "severity_score": 78.9,
+  "severity_band": "HIGH",
+  "finding_count": 2,
+  "evidence_gap_count": 5,
+  "artifacts": [
+    {
+      "id": "memory_image_acquired",
+      "label": "Memory image acquired before reboot/containment",
+      "status": "implemented",
+      "weight": 15,
+      "earned": 15.0,
+      "fix": ""
+    },
+    {
+      "id": "image_hash_recorded",
+      "label": "Image hash (SHA-256) recorded at acquisition",
+      "status": "implemented",
+      "weight": 8,
+      "earned": 8.0,
+      "fix": ""
+    },
+    {
+      "id": "chain_of_custody",
+      "label": "Chain of custody documented",
+      "status": "implemented",
+      "weight": 7,
+      "earned": 7.0,
+      "fix": ""
+    },
+    {
+      "id": "process_list_reviewed",
+      "label": "Process list reviewed (pslist/psscan delta)",
+      "status": "implemented",
+      "weight": 10,
+      "earned": 10.0,
+      "fix": ""
+    },
+    {
+      "id": "injected_code_checked",
+      "label": "Injected/unbacked executable memory checked (malfind)",
+      "status": "implemented",
+      "weight": 12,
+      "earned": 12.0,
+      "fix": ""
+    },
+    {
+      "id": "network_connections_reviewed",
+      "label": "Network connections from memory reviewed",
+      "status": "implemented",
+      "weight": 10,
+      "earned": 10.0,
+      "fix": ""
+    },
+    {
+      "id": "dlls_and_handles_reviewed",
+      "label": "Loaded DLLs and open handles reviewed",
+      "status": "implemented",
+      "weight": 8,
+      "earned": 8.0,
+      "fix": ""
+    },
+    {
+      "id": "credential_access_checked",
+      "label": "Credential access checked (LSASS, SAM, vaults)",
+      "status": "partial",
+      "weight": 10,
+      "earned": 5.0,
+      "fix": "Check LSASS access and credential dumping before resetting passwords."
+    },
+    {
+      "id": "persistence_checked",
+      "label": "Persistence in memory checked (services, tasks, callbacks)",
+      "status": "partial",
+      "weight": 8,
+      "earned": 4.0,
+      "fix": "Review services, scheduled tasks and kernel callbacks resident in RAM."
+    },
+    {
+      "id": "timeline_built",
+      "label": "Memory timeline correlated with disk/log timeline",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Correlate process creation times in RAM with disk and log evidence."
+    },
+    {
+      "id": "findings_evidence_preserved",
+      "label": "Finding artifacts extracted and preserved",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Extract and hash the memory regions behind every finding."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "id": "credential_access_checked",
+      "label": "Credential access checked (LSASS, SAM, vaults)",
+      "status": "partial",
+      "weight": 10,
+      "earned": 5.0,
+      "fix": "Check LSASS access and credential dumping before resetting passwords."
+    },
+    {
+      "id": "persistence_checked",
+      "label": "Persistence in memory checked (services, tasks, callbacks)",
+      "status": "partial",
+      "weight": 8,
+      "earned": 4.0,
+      "fix": "Review services, scheduled tasks and kernel callbacks resident in RAM."
+    },
+    {
+      "id": "timeline_built",
+      "label": "Memory timeline correlated with disk/log timeline",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Correlate process creation times in RAM with disk and log evidence."
+    },
+    {
+      "id": "findings_evidence_preserved",
+      "label": "Finding artifacts extracted and preserved",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Extract and hash the memory regions behind every finding."
+    }
+  ],
+  "unpreserved_findings": [
+    "F2"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "type": "unbacked_executable_memory",
+      "severity": "high",
+      "process": "app-server.exe",
+      "detail": "",
+      "evidence_preserved": true,
+      "severity_score": 75.0,
+      "mitre": "T1055 Process Injection",
+      "next_step": "Dump the region and scan it; check for reflective loading."
+    },
+    {
+      "id": "F2",
+      "type": "suspicious_dll",
+      "severity": "medium",
+      "process": "app-server.exe",
+      "detail": "",
+      "evidence_preserved": false,
+      "severity_score": 48.8,
+      "mitre": "T1574.001 DLL Search Order Hijacking",
+      "next_step": "Hash the DLL, check its path and signature, hunt for the same hash."
+    }
+  ],
+  "mitre_techniques": [
+    "T1055 Process Injection",
+    "T1574.001 DLL Search Order Hijacking"
+  ]
+}

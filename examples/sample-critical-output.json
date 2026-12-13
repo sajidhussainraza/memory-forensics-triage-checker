@@ -1,0 +1,250 @@
+{
+  "case_id": "CASE-SYN-001",
+  "host": "ws-finance-07 (synthetic)",
+  "triage_score": 0.0,
+  "grade": "F",
+  "verdict": "CRITICAL",
+  "completeness_score": 12.5,
+  "severity_score": 100.0,
+  "severity_band": "CRITICAL",
+  "finding_count": 4,
+  "evidence_gap_count": 15,
+  "artifacts": [
+    {
+      "id": "memory_image_acquired",
+      "label": "Memory image acquired before reboot/containment",
+      "status": "partial",
+      "weight": 15,
+      "earned": 7.5,
+      "fix": "Acquire RAM first; rebooting destroys injected code, keys and C2 state."
+    },
+    {
+      "id": "image_hash_recorded",
+      "label": "Image hash (SHA-256) recorded at acquisition",
+      "status": "missing",
+      "weight": 8,
+      "earned": 0.0,
+      "fix": "Hash at acquisition and record it in the case notes for chain of custody."
+    },
+    {
+      "id": "chain_of_custody",
+      "label": "Chain of custody documented",
+      "status": "missing",
+      "weight": 7,
+      "earned": 0.0,
+      "fix": "Document who handled the image, when, and where copies live."
+    },
+    {
+      "id": "process_list_reviewed",
+      "label": "Process list reviewed (pslist/psscan delta)",
+      "status": "partial",
+      "weight": 10,
+      "earned": 5.0,
+      "fix": "Compare pslist vs psscan; hidden processes are a rootkit signal."
+    },
+    {
+      "id": "injected_code_checked",
+      "label": "Injected/unbacked executable memory checked (malfind)",
+      "status": "missing",
+      "weight": 12,
+      "earned": 0.0,
+      "fix": "Run malfind-style checks for RWX unbacked regions in every process."
+    },
+    {
+      "id": "network_connections_reviewed",
+      "label": "Network connections from memory reviewed",
+      "status": "missing",
+      "weight": 10,
+      "earned": 0.0,
+      "fix": "Extract sockets/connections; dead C2 sockets survive only in RAM."
+    },
+    {
+      "id": "dlls_and_handles_reviewed",
+      "label": "Loaded DLLs and open handles reviewed",
+      "status": "missing",
+      "weight": 8,
+      "earned": 0.0,
+      "fix": "Check for DLLs loaded from temp paths and handles to LSASS."
+    },
+    {
+      "id": "credential_access_checked",
+      "label": "Credential access checked (LSASS, SAM, vaults)",
+      "status": "missing",
+      "weight": 10,
+      "earned": 0.0,
+      "fix": "Check LSASS access and credential dumping before resetting passwords."
+    },
+    {
+      "id": "persistence_checked",
+      "label": "Persistence in memory checked (services, tasks, callbacks)",
+      "status": "missing",
+      "weight": 8,
+      "earned": 0.0,
+      "fix": "Review services, scheduled tasks and kernel callbacks resident in RAM."
+    },
+    {
+      "id": "timeline_built",
+      "label": "Memory timeline correlated with disk/log timeline",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Correlate process creation times in RAM with disk and log evidence."
+    },
+    {
+      "id": "findings_evidence_preserved",
+      "label": "Finding artifacts extracted and preserved",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Extract and hash the memory regions behind every finding."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "id": "memory_image_acquired",
+      "label": "Memory image acquired before reboot/containment",
+      "status": "partial",
+      "weight": 15,
+      "earned": 7.5,
+      "fix": "Acquire RAM first; rebooting destroys injected code, keys and C2 state."
+    },
+    {
+      "id": "image_hash_recorded",
+      "label": "Image hash (SHA-256) recorded at acquisition",
+      "status": "missing",
+      "weight": 8,
+      "earned": 0.0,
+      "fix": "Hash at acquisition and record it in the case notes for chain of custody."
+    },
+    {
+      "id": "chain_of_custody",
+      "label": "Chain of custody documented",
+      "status": "missing",
+      "weight": 7,
+      "earned": 0.0,
+      "fix": "Document who handled the image, when, and where copies live."
+    },
+    {
+      "id": "process_list_reviewed",
+      "label": "Process list reviewed (pslist/psscan delta)",
+      "status": "partial",
+      "weight": 10,
+      "earned": 5.0,
+      "fix": "Compare pslist vs psscan; hidden processes are a rootkit signal."
+    },
+    {
+      "id": "injected_code_checked",
+      "label": "Injected/unbacked executable memory checked (malfind)",
+      "status": "missing",
+      "weight": 12,
+      "earned": 0.0,
+      "fix": "Run malfind-style checks for RWX unbacked regions in every process."
+    },
+    {
+      "id": "network_connections_reviewed",
+      "label": "Network connections from memory reviewed",
+      "status": "missing",
+      "weight": 10,
+      "earned": 0.0,
+      "fix": "Extract sockets/connections; dead C2 sockets survive only in RAM."
+    },
+    {
+      "id": "dlls_and_handles_reviewed",
+      "label": "Loaded DLLs and open handles reviewed",
+      "status": "missing",
+      "weight": 8,
+      "earned": 0.0,
+      "fix": "Check for DLLs loaded from temp paths and handles to LSASS."
+    },
+    {
+      "id": "credential_access_checked",
+      "label": "Credential access checked (LSASS, SAM, vaults)",
+      "status": "missing",
+      "weight": 10,
+      "earned": 0.0,
+      "fix": "Check LSASS access and credential dumping before resetting passwords."
+    },
+    {
+      "id": "persistence_checked",
+      "label": "Persistence in memory checked (services, tasks, callbacks)",
+      "status": "missing",
+      "weight": 8,
+      "earned": 0.0,
+      "fix": "Review services, scheduled tasks and kernel callbacks resident in RAM."
+    },
+    {
+      "id": "timeline_built",
+      "label": "Memory timeline correlated with disk/log timeline",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Correlate process creation times in RAM with disk and log evidence."
+    },
+    {
+      "id": "findings_evidence_preserved",
+      "label": "Finding artifacts extracted and preserved",
+      "status": "missing",
+      "weight": 6,
+      "earned": 0.0,
+      "fix": "Extract and hash the memory regions behind every finding."
+    }
+  ],
+  "unpreserved_findings": [
+    "F1",
+    "F4",
+    "F2",
+    "F3"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "type": "credential_dumping",
+      "severity": "critical",
+      "process": "unknown.exe",
+      "detail": "",
+      "evidence_preserved": false,
+      "severity_score": 100.0,
+      "mitre": "T1003 OS Credential Dumping",
+      "next_step": "Assume all credentials on the host are compromised; reset from a clean host."
+    },
+    {
+      "id": "F4",
+      "type": "hidden_process",
+      "severity": "critical",
+      "process": "hidden",
+      "detail": "",
+      "evidence_preserved": false,
+      "severity_score": 100.0,
+      "mitre": "T1014 Rootkit",
+      "next_step": "Extract the hidden process; assume kernel-level compromise until disproven."
+    },
+    {
+      "id": "F2",
+      "type": "injected_code",
+      "severity": "high",
+      "process": "explorer.exe",
+      "detail": "",
+      "evidence_preserved": false,
+      "severity_score": 85.0,
+      "mitre": "T1055 Process Injection",
+      "next_step": "Extract the injected region, identify the host process and its parent."
+    },
+    {
+      "id": "F3",
+      "type": "c2_beacon",
+      "severity": "high",
+      "process": "svchost.exe",
+      "detail": "",
+      "evidence_preserved": false,
+      "severity_score": 85.0,
+      "mitre": "T1071 Application Layer Protocol",
+      "next_step": "Extract C2 indicators, block egress, hunt the fleet for the same beacon."
+    }
+  ],
+  "mitre_techniques": [
+    "T1003 OS Credential Dumping",
+    "T1014 Rootkit",
+    "T1055 Process Injection",
+    "T1071 Application Layer Protocol"
+  ]
+}

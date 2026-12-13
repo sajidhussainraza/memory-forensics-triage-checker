@@ -1,0 +1,32 @@
+Memory Forensics Triage: CASE-SYN-002 (srv-app-03 (synthetic))
+Triage score  : 74.0/100  Grade C  Verdict ADEQUATE
+Completeness  : 79.0/100
+Severity      : 78.9/100 (HIGH, 2 findings)
+Evidence gaps : 5
+
+Findings by severity (highest first):
+  [75.0] F1 unbacked_executable_memory (high) in app-server.exe - evidence preserved
+       MITRE: T1055 Process Injection
+       Next : Dump the region and scan it; check for reflective loading.
+  [48.8] F2 suspicious_dll (medium) in app-server.exe - EVIDENCE NOT PRESERVED
+       MITRE: T1574.001 DLL Search Order Hijacking
+       Next : Hash the DLL, check its path and signature, hunt for the same hash.
+
+Artifact checklist:
+  implemented Memory image acquired before reboot/containment (15.0/15)
+  implemented Image hash (SHA-256) recorded at acquisition (8.0/8)
+  implemented Chain of custody documented (7.0/7)
+  implemented Process list reviewed (pslist/psscan delta) (10.0/10)
+  implemented Injected/unbacked executable memory checked (malfind) (12.0/12)
+  implemented Network connections from memory reviewed (10.0/10)
+  implemented Loaded DLLs and open handles reviewed (8.0/8)
+  partial     Credential access checked (LSASS, SAM, vaults) (5.0/10)
+              Gap fix: Check LSASS access and credential dumping before resetting passwords.
+  partial     Persistence in memory checked (services, tasks, callbacks) (4.0/8)
+              Gap fix: Review services, scheduled tasks and kernel callbacks resident in RAM.
+  missing     Memory timeline correlated with disk/log timeline (0.0/6)
+              Gap fix: Correlate process creation times in RAM with disk and log evidence.
+  missing     Finding artifacts extracted and preserved (0.0/6)
+              Gap fix: Extract and hash the memory regions behind every finding.
+
+Findings without preserved evidence: F2

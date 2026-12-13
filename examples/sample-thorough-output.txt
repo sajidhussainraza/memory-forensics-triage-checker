@@ -1,0 +1,23 @@
+Memory Forensics Triage: CASE-SYN-003 (ws-hr-12 (synthetic))
+Triage score  : 100.0/100  Grade A  Verdict THOROUGH
+Completeness  : 100.0/100
+Severity      : 32.5/100 (LOW, 1 findings)
+Evidence gaps : 0
+
+Findings by severity (highest first):
+  [32.5] F1 suspicious_dll (low) in browser.exe - evidence preserved
+       MITRE: T1574.001 DLL Search Order Hijacking
+       Next : Hash the DLL, check its path and signature, hunt for the same hash.
+
+Artifact checklist:
+  implemented Memory image acquired before reboot/containment (15.0/15)
+  implemented Image hash (SHA-256) recorded at acquisition (8.0/8)
+  implemented Chain of custody documented (7.0/7)
+  implemented Process list reviewed (pslist/psscan delta) (10.0/10)
+  implemented Injected/unbacked executable memory checked (malfind) (12.0/12)
+  implemented Network connections from memory reviewed (10.0/10)
+  implemented Loaded DLLs and open handles reviewed (8.0/8)
+  implemented Credential access checked (LSASS, SAM, vaults) (10.0/10)
+  implemented Persistence in memory checked (services, tasks, callbacks) (8.0/8)
+  implemented Memory timeline correlated with disk/log timeline (6.0/6)
+  implemented Finding artifacts extracted and preserved (6.0/6)

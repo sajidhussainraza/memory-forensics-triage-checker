@@ -1,0 +1,16 @@
+kind,id,label_or_type,status_or_severity,score_or_weight,mitre,fix_or_next_step
+artifact,memory_image_acquired,Memory image acquired before reboot/containment,partial,7.5,,"Acquire RAM first; rebooting destroys injected code, keys and C2 state."
+artifact,image_hash_recorded,Image hash (SHA-256) recorded at acquisition,missing,0.0,,Hash at acquisition and record it in the case notes for chain of custody.
+artifact,chain_of_custody,Chain of custody documented,missing,0.0,,"Document who handled the image, when, and where copies live."
+artifact,process_list_reviewed,Process list reviewed (pslist/psscan delta),partial,5.0,,Compare pslist vs psscan; hidden processes are a rootkit signal.
+artifact,injected_code_checked,Injected/unbacked executable memory checked (malfind),missing,0.0,,Run malfind-style checks for RWX unbacked regions in every process.
+artifact,network_connections_reviewed,Network connections from memory reviewed,missing,0.0,,Extract sockets/connections; dead C2 sockets survive only in RAM.
+artifact,dlls_and_handles_reviewed,Loaded DLLs and open handles reviewed,missing,0.0,,Check for DLLs loaded from temp paths and handles to LSASS.
+artifact,credential_access_checked,"Credential access checked (LSASS, SAM, vaults)",missing,0.0,,Check LSASS access and credential dumping before resetting passwords.
+artifact,persistence_checked,"Persistence in memory checked (services, tasks, callbacks)",missing,0.0,,"Review services, scheduled tasks and kernel callbacks resident in RAM."
+artifact,timeline_built,Memory timeline correlated with disk/log timeline,missing,0.0,,Correlate process creation times in RAM with disk and log evidence.
+artifact,findings_evidence_preserved,Finding artifacts extracted and preserved,missing,0.0,,Extract and hash the memory regions behind every finding.
+finding,F1,credential_dumping,critical,100.0,T1003 OS Credential Dumping,Assume all credentials on the host are compromised; reset from a clean host.
+finding,F4,hidden_process,critical,100.0,T1014 Rootkit,Extract the hidden process; assume kernel-level compromise until disproven.
+finding,F2,injected_code,high,85.0,T1055 Process Injection,"Extract the injected region, identify the host process and its parent."
+finding,F3,c2_beacon,high,85.0,T1071 Application Layer Protocol,"Extract C2 indicators, block egress, hunt the fleet for the same beacon."

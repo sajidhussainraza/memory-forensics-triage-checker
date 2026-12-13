@@ -1,0 +1,120 @@
+{
+  "case_id": "CASE-SYN-003",
+  "host": "ws-hr-12 (synthetic)",
+  "triage_score": 100.0,
+  "grade": "A",
+  "verdict": "THOROUGH",
+  "completeness_score": 100.0,
+  "severity_score": 32.5,
+  "severity_band": "LOW",
+  "finding_count": 1,
+  "evidence_gap_count": 0,
+  "artifacts": [
+    {
+      "id": "memory_image_acquired",
+      "label": "Memory image acquired before reboot/containment",
+      "status": "implemented",
+      "weight": 15,
+      "earned": 15.0,
+      "fix": ""
+    },
+    {
+      "id": "image_hash_recorded",
+      "label": "Image hash (SHA-256) recorded at acquisition",
+      "status": "implemented",
+      "weight": 8,
+      "earned": 8.0,
+      "fix": ""
+    },
+    {
+      "id": "chain_of_custody",
+      "label": "Chain of custody documented",
+      "status": "implemented",
+      "weight": 7,
+      "earned": 7.0,
+      "fix": ""
+    },
+    {
+      "id": "process_list_reviewed",
+      "label": "Process list reviewed (pslist/psscan delta)",
+      "status": "implemented",
+      "weight": 10,
+      "earned": 10.0,
+      "fix": ""
+    },
+    {
+      "id": "injected_code_checked",
+      "label": "Injected/unbacked executable memory checked (malfind)",
+      "status": "implemented",
+      "weight": 12,
+      "earned": 12.0,
+      "fix": ""
+    },
+    {
+      "id": "network_connections_reviewed",
+      "label": "Network connections from memory reviewed",
+      "status": "implemented",
+      "weight": 10,
+      "earned": 10.0,
+      "fix": ""
+    },
+    {
+      "id": "dlls_and_handles_reviewed",
+      "label": "Loaded DLLs and open handles reviewed",
+      "status": "implemented",
+      "weight": 8,
+      "earned": 8.0,
+      "fix": ""
+    },
+    {
+      "id": "credential_access_checked",
+      "label": "Credential access checked (LSASS, SAM, vaults)",
+      "status": "implemented",
+      "weight": 10,
+      "earned": 10.0,
+      "fix": ""
+    },
+    {
+      "id": "persistence_checked",
+      "label": "Persistence in memory checked (services, tasks, callbacks)",
+      "status": "implemented",
+      "weight": 8,
+      "earned": 8.0,
+      "fix": ""
+    },
+    {
+      "id": "timeline_built",
+      "label": "Memory timeline correlated with disk/log timeline",
+      "status": "implemented",
+      "weight": 6,
+      "earned": 6.0,
+      "fix": ""
+    },
+    {
+      "id": "findings_evidence_preserved",
+      "label": "Finding artifacts extracted and preserved",
+      "status": "implemented",
+      "weight": 6,
+      "earned": 6.0,
+      "fix": ""
+    }
+  ],
+  "evidence_gaps": [],
+  "unpreserved_findings": [],
+  "findings": [
+    {
+      "id": "F1",
+      "type": "suspicious_dll",
+      "severity": "low",
+      "process": "browser.exe",
+      "detail": "",
+      "evidence_preserved": true,
+      "severity_score": 32.5,
+      "mitre": "T1574.001 DLL Search Order Hijacking",
+      "next_step": "Hash the DLL, check its path and signature, hunt for the same hash."
+    }
+  ],
+  "mitre_techniques": [
+    "T1574.001 DLL Search Order Hijacking"
+  ]
+}

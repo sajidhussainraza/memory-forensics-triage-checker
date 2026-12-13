@@ -1,0 +1,14 @@
+kind,id,label_or_type,status_or_severity,score_or_weight,mitre,fix_or_next_step
+artifact,memory_image_acquired,Memory image acquired before reboot/containment,implemented,15.0,,
+artifact,image_hash_recorded,Image hash (SHA-256) recorded at acquisition,implemented,8.0,,
+artifact,chain_of_custody,Chain of custody documented,implemented,7.0,,
+artifact,process_list_reviewed,Process list reviewed (pslist/psscan delta),implemented,10.0,,
+artifact,injected_code_checked,Injected/unbacked executable memory checked (malfind),implemented,12.0,,
+artifact,network_connections_reviewed,Network connections from memory reviewed,implemented,10.0,,
+artifact,dlls_and_handles_reviewed,Loaded DLLs and open handles reviewed,implemented,8.0,,
+artifact,credential_access_checked,"Credential access checked (LSASS, SAM, vaults)",partial,5.0,,Check LSASS access and credential dumping before resetting passwords.
+artifact,persistence_checked,"Persistence in memory checked (services, tasks, callbacks)",partial,4.0,,"Review services, scheduled tasks and kernel callbacks resident in RAM."
+artifact,timeline_built,Memory timeline correlated with disk/log timeline,missing,0.0,,Correlate process creation times in RAM with disk and log evidence.
+artifact,findings_evidence_preserved,Finding artifacts extracted and preserved,missing,0.0,,Extract and hash the memory regions behind every finding.
+finding,F1,unbacked_executable_memory,high,75.0,T1055 Process Injection,Dump the region and scan it; check for reflective loading.
+finding,F2,suspicious_dll,medium,48.8,T1574.001 DLL Search Order Hijacking,"Hash the DLL, check its path and signature, hunt for the same hash."

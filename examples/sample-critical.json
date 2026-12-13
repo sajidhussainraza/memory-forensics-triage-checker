@@ -1,0 +1,38 @@
+{
+  "case_id": "CASE-SYN-001",
+  "host": "ws-finance-07 (synthetic)",
+  "artifacts": {
+    "memory_image_acquired": "partial",
+    "process_list_reviewed": "partial"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "credential_dumping",
+      "severity": "critical",
+      "process": "unknown.exe",
+      "evidence_preserved": false
+    },
+    {
+      "id": "F2",
+      "type": "injected_code",
+      "severity": "high",
+      "process": "explorer.exe",
+      "evidence_preserved": false
+    },
+    {
+      "id": "F3",
+      "type": "c2_beacon",
+      "severity": "high",
+      "process": "svchost.exe",
+      "evidence_preserved": false
+    },
+    {
+      "id": "F4",
+      "type": "hidden_process",
+      "severity": "critical",
+      "process": "hidden",
+      "evidence_preserved": false
+    }
+  ]
+}

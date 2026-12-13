@@ -1,0 +1,45 @@
+Memory Forensics Triage: CASE-SYN-001 (ws-finance-07 (synthetic))
+Triage score  : 0.0/100  Grade F  Verdict CRITICAL
+Completeness  : 12.5/100
+Severity      : 100.0/100 (CRITICAL, 4 findings)
+Evidence gaps : 15
+
+Findings by severity (highest first):
+  [100.0] F1 credential_dumping (critical) in unknown.exe - EVIDENCE NOT PRESERVED
+       MITRE: T1003 OS Credential Dumping
+       Next : Assume all credentials on the host are compromised; reset from a clean host.
+  [100.0] F4 hidden_process (critical) in hidden - EVIDENCE NOT PRESERVED
+       MITRE: T1014 Rootkit
+       Next : Extract the hidden process; assume kernel-level compromise until disproven.
+  [85.0] F2 injected_code (high) in explorer.exe - EVIDENCE NOT PRESERVED
+       MITRE: T1055 Process Injection
+       Next : Extract the injected region, identify the host process and its parent.
+  [85.0] F3 c2_beacon (high) in svchost.exe - EVIDENCE NOT PRESERVED
+       MITRE: T1071 Application Layer Protocol
+       Next : Extract C2 indicators, block egress, hunt the fleet for the same beacon.
+
+Artifact checklist:
+  partial     Memory image acquired before reboot/containment (7.5/15)
+              Gap fix: Acquire RAM first; rebooting destroys injected code, keys and C2 state.
+  missing     Image hash (SHA-256) recorded at acquisition (0.0/8)
+              Gap fix: Hash at acquisition and record it in the case notes for chain of custody.
+  missing     Chain of custody documented (0.0/7)
+              Gap fix: Document who handled the image, when, and where copies live.
+  partial     Process list reviewed (pslist/psscan delta) (5.0/10)
+              Gap fix: Compare pslist vs psscan; hidden processes are a rootkit signal.
+  missing     Injected/unbacked executable memory checked (malfind) (0.0/12)
+              Gap fix: Run malfind-style checks for RWX unbacked regions in every process.
+  missing     Network connections from memory reviewed (0.0/10)
+              Gap fix: Extract sockets/connections; dead C2 sockets survive only in RAM.
+  missing     Loaded DLLs and open handles reviewed (0.0/8)
+              Gap fix: Check for DLLs loaded from temp paths and handles to LSASS.
+  missing     Credential access checked (LSASS, SAM, vaults) (0.0/10)
+              Gap fix: Check LSASS access and credential dumping before resetting passwords.
+  missing     Persistence in memory checked (services, tasks, callbacks) (0.0/8)
+              Gap fix: Review services, scheduled tasks and kernel callbacks resident in RAM.
+  missing     Memory timeline correlated with disk/log timeline (0.0/6)
+              Gap fix: Correlate process creation times in RAM with disk and log evidence.
+  missing     Finding artifacts extracted and preserved (0.0/6)
+              Gap fix: Extract and hash the memory regions behind every finding.
+
+Findings without preserved evidence: F1, F4, F2, F3
